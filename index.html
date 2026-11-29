@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apartmán Bulharsko | Rezervace</title>
+<meta name="description" content="Pronájem apartmánu u Černého moře v Bulharsku. Rezervace jednoduše přes WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf6ef;
+    --bg-alt: #f3ecdf;
+    --ink: #2b2a26;
+    --muted: #6d685d;
+    --palm: #2f5d4a;
+    --palm-dark: #24493a;
+    --accent: #b8734a;
+    --line: #e2d8c6;
+    --white: #fffdf9;
+    --wa: #25d366;
+    --radius: 18px;
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --sans: "Jost", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    font-weight: 300;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.7;
+    font-size: 17px;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+
+  /* ---------- palm leaf decorations ---------- */
+  .palm {
+    position: absolute;
+    pointer-events: none;
+    color: var(--palm);
+    opacity: .09;
+    z-index: 0;
+  }
+  .palm svg { width: 100%; height: 100%; display: block; }
+  section, header, footer { position: relative; overflow: hidden; }
+  .wrap { position: relative; z-index: 1; max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- navigation ---------- */
+  nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 32px;
+    transition: background .3s, box-shadow .3s, padding .3s;
+  }
+  nav.scrolled { background: rgba(250,246,239,.92); backdrop-filter: blur(8px); box-shadow: 0 1px 0 var(--line); padding: 12px 32px; }
+  .logo { font-family: var(--serif); font-size: 1.6rem; font-weight: 500; letter-spacing: .02em; text-decoration: none; }
+  .logo em { color: var(--accent); }
+  .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+  .nav-links a { text-decoration: none; font-size: .92rem; letter-spacing: .08em; text-transform: uppercase; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta { border: 1px solid var(--ink); padding: 8px 20px; border-radius: 999px; }
+  .nav-cta:hover { background: var(--ink); color: var(--bg) !important; }
+
+  /* ---------- hero ---------- */
+  header.hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 0 80px;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center; }
+  .eyebrow { font-size: .8rem; letter-spacing: .3em; text-transform: uppercase; color: var(--accent); font-weight: 400; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; }
+  h1 { font-size: clamp(3rem, 7vw, 5.6rem); margin: 18px 0 24px; }
+  h1 em, h2 em { font-style: italic; color: var(--palm); }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 480px; }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 40px; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 15px 30px; border-radius: 999px;
+    text-decoration: none; font-family: var(--sans); font-size: .95rem; font-weight: 400;
+    letter-spacing: .04em; cursor: pointer; border: 1px solid transparent;
+    transition: transform .2s, box-shadow .2s, background .2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-wa { background: var(--palm); color: var(--white); box-shadow: 0 10px 30px -10px rgba(47,93,74,.6); }
+  .btn-wa:hover { background: var(--palm-dark); }
+  .btn-ghost { border-color: var(--ink); color: var(--ink); background: transparent; }
+  .btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+  .hero-photo { position: relative; }
+  .hero-photo .ph { aspect-ratio: 4/5; border-radius: 200px 200px var(--radius) var(--radius); }
+  .hero-badge {
+    position: absolute; left: -32px; bottom: 48px;
+    background: var(--white); padding: 18px 24px; border-radius: 14px;
+    box-shadow: 0 20px 40px -20px rgba(0,0,0,.25);
+    font-family: var(--serif); font-size: 1.15rem; line-height: 1.3;
+  }
+  .hero-badge small { display: block; font-family: var(--sans); font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+
+  /* photo placeholder (replace with <img> later) */
+  .ph {
+    width: 100%; height: 100%;
+    background:
+      linear-gradient(160deg, rgba(255,255,255,.35), transparent 60%),
+      linear-gradient(200deg, #cfe0dc 0%, #e9dcc6 55%, #d9b48f 100%);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(43,42,38,.45); font-family: var(--serif); font-style: italic; font-size: 1.2rem;
+    overflow: hidden;
+  }
+  .ph img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ---------- sections ---------- */
+  section { padding: 120px 0; }
+  .section-head { text-align: center; max-width: 640px; margin: 0 auto 64px; }
+  h2 { font-size: clamp(2.4rem, 5vw, 3.6rem); margin: 14px 0 18px; }
+  .section-head p { color: var(--muted); }
+  .alt { background: var(--bg-alt); }
+
+  /* about */
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 900px; margin: 0 auto; }
+  .feature {
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 32px 24px; text-align: center;
+  }
+  .feature svg { width: 34px; height: 34px; color: var(--palm); margin-bottom: 14px; }
+  .feature h3 { font-size: 1.5rem; margin-bottom: 6px; }
+  .feature p { font-size: .95rem; color: var(--muted); }
+
+  /* gallery */
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 220px; gap: 16px; grid-auto-flow: dense; }
+  .gallery figure { border-radius: var(--radius); overflow: hidden; cursor: zoom-in; }
+  .gallery figure .ph { transition: transform .6s; }
+  .gallery figure:hover .ph { transform: scale(1.04); }
+  .g-big { grid-column: span 2; grid-row: span 2; }
+  .g-wide { grid-column: span 2; }
+
+  /* areal & okoli */
+  .areal { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 280px; gap: 16px; }
+  .areal figure { position: relative; border-radius: var(--radius); overflow: hidden; cursor: zoom-in; }
+  .areal img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+  .areal figure:hover img { transform: scale(1.04); }
+  .areal figcaption {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px 16px;
+    background: linear-gradient(transparent, rgba(20,30,25,.55));
+    color: #fff; font-family: var(--serif); font-size: 1.35rem; font-style: italic;
+  }
+  .a-wide { grid-column: span 2; }
+  .a-full { grid-column: 1 / -1; }
+
+  /* lightbox */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 100; background: rgba(20,20,18,.9);
+    display: none; align-items: center; justify-content: center; padding: 24px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: min(1200px, 100%); max-height: 86vh; border-radius: 10px; object-fit: contain; }
+  .lightbox button { position: absolute; background: none; border: 0; color: #fff; cursor: pointer; opacity: .85; }
+  .lightbox button:hover { opacity: 1; }
+  .lb-close { top: 14px; right: 22px; font-size: 2.6rem; }
+  .lb-prev, .lb-next { top: 50%; transform: translateY(-50%); font-size: 3rem; padding: 10px 16px; }
+  .lb-prev { left: 8px; } .lb-next { right: 8px; }
+
+  /* location */
+  .loc-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 56px; align-items: center; }
+  .loc-list { list-style: none; margin-top: 28px; }
+  .loc-list li { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .loc-list li span:last-child { font-family: var(--serif); font-size: 1.2rem; color: var(--palm); }
+  .transfer {
+    display: flex; gap: 16px; align-items: flex-start; margin-top: 32px; max-width: 480px;
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px;
+  }
+  .transfer svg { width: 34px; height: 34px; color: var(--palm); flex-shrink: 0; margin-top: 2px; }
+  .transfer h3 { font-size: 1.4rem; margin-bottom: 4px; }
+  .transfer p { font-size: .95rem; color: var(--muted); }
+  .check { display: flex; align-items: center; justify-content: center; gap: 10px; margin: -8px 0 26px; font-size: .95rem; color: var(--muted); cursor: pointer; }
+  .check input { width: 18px; height: 18px; accent-color: var(--palm); }
+  .map { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); aspect-ratio: 4/3; background: var(--bg-alt); }
+  .map iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+  /* booking */
+  .booking {
+    max-width: 760px; margin: 0 auto;
+    background: var(--white); border: 1px solid var(--line); border-radius: 28px;
+    padding: 56px; text-align: center;
+    box-shadow: 0 30px 60px -40px rgba(47,93,74,.35);
+  }
+  .form { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 36px 0 28px; text-align: left; }
+  .form label { font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 6px; }
+  .form input, .form select {
+    width: 100%; padding: 13px 14px; font: inherit; font-weight: 400; color: var(--ink);
+    background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+  }
+  .form input:focus, .form select:focus { outline: 2px solid var(--palm); outline-offset: 1px; }
+  .cenik { background: var(--palm); padding: 64px 0; }
+  .cenik .palm { color: #fff; opacity: .09; }
+  .cenik .eyebrow { display: block; color: #e9c3a5; font-size: 1.05rem; font-weight: 400; text-align: center; padding-left: .3em; }
+  .cenik .price-card { padding: 20px 16px 16px; box-shadow: 0 20px 40px -24px rgba(0,0,0,.45); }
+  .cenik .price-val { font-size: 3rem; font-weight: 600; }
+  .cenik .price-unit { font-size: 1rem; color: var(--ink); }
+  .cenik .prices { margin: 24px auto 0; justify-items: stretch; }
+  .cenik .wrap { display: flex; justify-content: center; }
+  .cenik .pricing { width: 100%; max-width: 360px; margin: 0 auto; }
+  .cenik .prices { max-width: 230px; margin-top: 18px; }
+  .pricing { text-align: center; }
+  .prices { display: grid; grid-template-columns: 1fr; gap: 20px; max-width: 260px; margin: 32px auto 0; }
+  .price-card {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 12px 18px;
+    box-shadow: 0 20px 40px -24px rgba(0,0,0,.4);
+  }
+  .price-label { font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+  .price-val { font-family: var(--serif); font-size: 2.6rem; font-weight: 500; line-height: 1.1; color: var(--palm); margin-top: 4px; }
+  .price-unit { font-size: .9rem; color: var(--muted); }
+  .note { margin-top: 18px; font-size: .9rem; color: var(--muted); }
+
+  /* footer */
+  footer { background: var(--palm); color: #e8efe9; padding: 56px 0 40px; text-align: center; }
+  footer .logo { color: #fff; }
+  footer .logo em { color: #e9c3a5; }
+  footer p { font-size: .9rem; opacity: .8; margin-top: 10px; }
+  footer .palm { color: #fff; opacity: .06; }
+
+  /* floating WhatsApp */
+  .wa-float {
+    position: fixed; right: 22px; bottom: 22px; z-index: 60;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: var(--wa); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 30px -6px rgba(37,211,102,.6);
+    transition: transform .2s;
+  }
+  .wa-float:hover { transform: scale(1.08); }
+  .wa-float svg { width: 32px; height: 32px; }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s, transform .9s; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 960px) {
+    .hero-grid, .loc-grid { grid-template-columns: 1fr; gap: 48px; }
+    .hero-photo { max-width: 460px; margin: 0 auto; width: 100%; }
+    .features { grid-template-columns: repeat(2, 1fr); }
+    .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 180px; }
+    .areal { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 200px; }
+    .nav-links li:not(:last-child) { display: none; }
+  }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    nav, nav.scrolled { padding: 12px 16px; }
+    .logo { font-size: 1.3rem; white-space: nowrap; }
+    .nav-cta { padding: 6px 14px; font-size: .8rem; }
+    .wrap { padding: 0 16px; }
+    section { padding: 80px 0; }
+    .features { grid-template-columns: 1fr; }
+    .gallery { grid-auto-rows: 140px; gap: 10px; }
+    .areal { grid-template-columns: 1fr; grid-auto-rows: 220px; gap: 10px; }
+    .a-wide, .a-full { grid-column: auto; }
+    .hero-badge { left: 12px; bottom: 20px; }
+    .booking { padding: 36px 20px; }
+    .form { grid-template-columns: 1fr; }
+    .btn { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#" class="logo">Apartmán <em>Bulharsko</em></a>
+  <ul class="nav-links">
+    <li><a href="#apartman">Apartmán</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#areal">Areál</a></li>
+    <li><a href="#lokalita">Lokalita</a></li>
+    <li><a href="#rezervace" class="nav-cta">Rezervovat</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="palm" data-frond style="width:620px;height:620px;top:-120px;left:-220px;transform:rotate(10deg)"></div>
+  <div class="palm" data-frond style="width:480px;height:480px;bottom:-140px;right:-120px;transform:rotate(200deg)"></div>
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">Bulharsko · Černé moře</span>
+      <h1>Váš klidný kout <em>u moře</em></h1>
+      <p class="lead">Střešní apartmán pro rodiny s dětmi v 5. patře s velkou terasou a výhledem na moře. Leží v komplexu s bazény, jen 50 metrů od pláže. Ráno vás probudí šumění vln a večery si užijete na vlastní terase.</p>
+      <div class="hero-actions">
+        <a class="btn btn-wa" data-wa href="#">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>
+          Rezervovat přes WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="#galerie">Prohlédnout fotky</a>
+      </div>
+      <div class="transfer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 16V11l2-5h14l2 5v5M3 16h18M3 16v2m18-2v2M3 11h18"/><circle cx="7" cy="16" r="1.6"/><circle cx="17" cy="16" r="1.6"/></svg>
+        <div>
+          <h3>Transfer z letiště a zpět</h3>
+          <p>Rádi vám zajistíme odvoz z letiště i zpět, včetně autosedačky pro malé děti.</p>
+        </div>
+      </div>
+    </div>
+    <div class="hero-photo reveal">
+      <div class="ph"><img src="images/uvod.jpg" alt="Letecký pohled na komplex u moře, apartmán je označen modrým křížkem" style="object-position:33% 50%"></div>    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="apartman" class="alt">
+  <div class="palm" data-frond style="width:520px;height:520px;top:-80px;right:-180px;transform:rotate(120deg)"></div>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">O apartmánu</span>
+      <h2>Vše, co potřebujete <em>k odpočinku</em></h2>
+      <p>Plně vybavený apartmán pro páry i rodiny. Stačí si sbalit plavky – o zbytek je postaráno.</p>
+    </div>
+    <div class="features">
+      <div class="feature reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 18h18M3 18v2m18-2v2M6 10V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4"/></svg>
+        <h3>Až 4 hosté</h3>
+        <p>Ložnice s manželskou postelí a rozkládací gauč.</p>
+      </div>
+      <div class="feature reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 20c2 0 2-1.5 4-1.5S8 20 10 20s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><circle cx="12" cy="8" r="3.5"/></svg>
+        <h3>Blízko pláže</h3>
+        <p>Pláž je jen 50 metrů od domu.</p>
+      </div>
+      <div class="feature reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 15V5a2 2 0 0 1 4 0M16 15V5a2 2 0 0 1 4 0M8 8h8M8 12h8M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/></svg>
+        <h3>Bazény</h3>
+        <p>Komplex má bazény, kde se vyřádí děti i dospělí.</p>
+      </div>
+      <div class="feature reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 11h16v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6zM2 11h2m16 0h2M9 7c0-1 1-1 1-2M14 7c0-1 1-1 1-2"/></svg>
+        <h3>Vybavená kuchyň</h3>
+        <p>Kuchyňka se vším potřebným pro vaření.</p>
+      </div>
+      <div class="feature reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M10 4.5 12 6l2-1.5M10 19.5 12 18l2 1.5"/></svg>
+        <h3>Klimatizace</h3>
+        <p>Příjemný chlad i v nejteplejších dnech.</p>
+      </div>
+      <div class="feature reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 7h16"/><circle cx="12" cy="14" r="4"/><circle cx="7" cy="5" r=".6" fill="currentColor"/></svg>
+        <h3>Pračka</h3>
+        <p>Pračka přímo v apartmánu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="galerie">
+  <div class="palm" data-frond style="width:560px;height:560px;bottom:-200px;left:-200px;transform:rotate(-30deg)"></div>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Galerie</span>
+      <h2>Nahlédněte <em>dovnitř</em></h2>
+    </div>
+    <div class="gallery reveal" data-lb>
+      <figure class="g-big"><div class="ph"><img src="images/vnitrek/2.jpg" alt="Obývací pokoj s výhledem" loading="lazy"></div></figure>
+      <figure><div class="ph"><img src="images/vnitrek/1.jpg" alt="Obývací pokoj a jídelní stůl" loading="lazy"></div></figure>
+      <figure><div class="ph"><img src="images/vnitrek/5.jpg" alt="Obývací pokoj s balkonem" loading="lazy"></div></figure>
+      <figure class="g-wide"><div class="ph"><img src="images/vnitrek/15.jpg" alt="Výhled na moře z apartmánu" loading="lazy"></div></figure>
+      <figure class="g-wide"><div class="ph"><img src="images/vnitrek/3.jpg" alt="Obývací pokoj s kuchyní" loading="lazy"></div></figure>
+      <figure><div class="ph"><img src="images/vnitrek/4.jpg" alt="Obývací pokoj" loading="lazy"></div></figure>
+      <figure><div class="ph"><img src="images/vnitrek/8.jpg" alt="Kuchyň" loading="lazy"></div></figure>
+      <figure><div class="ph"><img src="images/vnitrek/6.jpg" alt="Ložnice s výhledem" loading="lazy"></div></figure>
+      <figure><div class="ph"><img src="images/vnitrek/7.jpg" alt="Ložnice" loading="lazy"></div></figure>
+      <figure class="g-wide"><div class="ph"><img src="images/vnitrek/terasa1.jpg" alt="Terasa s výhledem na moře" loading="lazy"></div></figure>
+      <figure class="g-wide"><div class="ph"><img src="images/vnitrek/terasa2.jpg" alt="Terasa s lehátky" loading="lazy"></div></figure>
+      <figure><div class="ph"><img src="images/vnitrek/9.jpg" alt="Koupelna" loading="lazy"></div></figure>
+      <figure><div class="ph"><img src="images/vnitrek/10.jpg" alt="Koupelna se sprchovým koutem" loading="lazy"></div></figure>
+    </div>
+  </div>
+</section>
+
+<!-- AREAL & OKOLI -->
+<section id="areal" class="alt">
+  <div class="palm" data-frond style="width:540px;height:540px;top:-140px;right:-200px;transform:rotate(130deg)"></div>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Areál a okolí</span>
+      <h2>Bazény, pláž <em>a moře</em></h2>
+      <p>Apartmán je součástí komplexu s bazény, restaurací, obchůdkem a upravenými zahradami. Na pláž to máte jen 50 metrů.</p>
+    </div>
+    <div class="areal reveal" data-lb>
+      <figure class="a-wide"><img src="images/venek/22.jpg" alt="Bazén v areálu s výhledem na moře" loading="lazy"><figcaption>Bazén s výhledem na moře</figcaption></figure>
+      <figure><img src="images/venek/21.jpg" alt="Bazén v areálu" loading="lazy"><figcaption>Bazény v areálu</figcaption></figure>
+      <figure><img src="images/venek/20.jpg" alt="Restaurace v areálu" loading="lazy"><figcaption>Restaurace v areálu</figcaption></figure>
+      <figure><img src="images/venek/19.jpg" alt="Písečná pláž s lehátky" loading="lazy"><figcaption>Pláž</figcaption></figure>
+      <figure><img src="images/venek/18.jpg" alt="Křišťálově čisté moře" loading="lazy"><figcaption>Moře</figcaption></figure>
+      <figure class="a-full"><img src="images/venek/areal-u-more.jpg" alt="Letecký pohled na areál u moře" loading="lazy"><figcaption>Areál přímo u moře</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="lokalita">
+  <div class="palm" data-frond style="width:500px;height:500px;top:-120px;left:40%;transform:rotate(150deg)"></div>
+  <div class="wrap loc-grid">
+    <div class="reveal">
+      <span class="eyebrow">Lokalita</span>
+      <h2>Kde nás <em>najdete</em></h2>
+      <p style="color:var(--muted)">Apartmán se nachází v komplexu <strong>Marina View Fort Beach</strong> (Fort Noks) u letoviska Sveti Vlas, přímo na pobřeží Černého moře. Pláž, restaurace i obchody máte v docházkové vzdálenosti.</p>
+      <ul class="loc-list">
+        <li><span>Pláž</span><span>50 m</span></li>
+        <li><span>Restaurace</span><span>v areálu</span></li>
+        <li><span>Obchod</span><span>v areálu</span></li>
+        <li><span>Letiště Burgas</span><span>cca 40 km</span></li>
+      </ul>
+    </div>
+    <div class="map reveal">
+      <iframe src="https://maps.google.com/maps?q=Marina+View+Fort+Beach,+Fort+Noks,+Bulgaria&z=14&output=embed" loading="lazy" title="Mapa – poloha apartmánu" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CENIK -->
+<section id="cenik" class="cenik">
+  <div class="palm" data-frond style="width:420px;height:420px;top:-160px;left:-150px;transform:rotate(20deg)"></div>
+  <div class="palm" data-frond style="width:380px;height:380px;bottom:-170px;right:-130px;transform:rotate(200deg)"></div>
+  <div class="palm" data-frond style="width:360px;height:360px;bottom:-190px;left:12%;transform:rotate(-60deg)"></div>
+  <div class="palm" data-frond style="width:340px;height:340px;top:-170px;right:14%;transform:rotate(140deg)"></div>
+  <div class="palm" data-frond style="width:300px;height:300px;top:-60px;left:24%;transform:rotate(80deg)"></div>
+  <div class="palm" data-frond style="width:320px;height:320px;bottom:-110px;right:26%;transform:rotate(-110deg)"></div>
+  <div class="palm" data-frond style="width:280px;height:280px;top:-40px;right:-90px;transform:rotate(170deg)"></div>
+  <div class="palm" data-frond style="width:280px;height:280px;bottom:-60px;left:-100px;transform:rotate(-20deg)"></div>
+  <div class="wrap">
+    <div class="pricing reveal">
+      <span class="eyebrow">Ceník</span>
+      <div class="prices">
+        <div class="price-card">
+          <span class="price-val">90 €</span>
+          <span class="price-unit">za noc</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="rezervace" class="alt">
+  <div class="palm" data-frond style="width:600px;height:600px;top:-160px;right:-220px;transform:rotate(100deg)"></div>
+  <div class="palm" data-frond style="width:440px;height:440px;bottom:-160px;left:-160px;transform:rotate(-20deg)"></div>
+  <div class="wrap">
+    <div class="booking reveal">
+      <span class="eyebrow">Rezervace</span>
+      <h2>Zarezervujte si <em>svůj termín</em></h2>
+      <p style="color:var(--muted)">Vyplňte termín a počet hostů – otevře se vám WhatsApp s připravenou zprávou. Odpovíme co nejdříve.</p>
+      <div class="form">
+        <div><label for="from">Příjezd</label><input type="date" id="from"></div>
+        <div><label for="to">Odjezd</label><input type="date" id="to"></div>
+        <div><label for="guests">Hosté</label>
+          <select id="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="transfer"> Mám zájem o transfer z letiště a zpět</label>
+      <a class="btn btn-wa" data-wa data-form href="#">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>
+        Rezervovat přes WhatsApp
+      </a>
+      <p class="note">nebo nám napište přímo na <strong>+420 773 522 660</strong></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="palm" data-frond style="width:420px;height:420px;top:-160px;right:5%;transform:rotate(160deg)"></div>
+  <div class="wrap">
+    <a href="#" class="logo">Apartmán <em>Bulharsko</em></a>
+    <p>Marina View Fort Beach · Sveti Vlas · Bulharsko</p>
+    <p>WhatsApp: +420 773 522 660</p>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa href="#" aria-label="Napsat na WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>
+</a>
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" aria-label="Zavřít">&times;</button>
+  <button class="lb-prev" aria-label="Předchozí">&#8249;</button>
+  <img alt="">
+  <button class="lb-next" aria-label="Další">&#8250;</button>
+</div>
+
+<!-- icons -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.88-9.9 9.88zm8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></symbol>
+</svg>
+
+<script>
+  // ---------- WhatsApp ----------
+  const WA_NUMBER = "420773522660";
+  const baseMsg = "Dobrý den, mám zájem o rezervaci apartmánu v Bulharsku.";
+  const fmt = d => d ? d.split("-").reverse().join(". ") : "";
+  function waLink(withForm) {
+    let msg = baseMsg;
+    if (withForm) {
+      const f = document.getElementById("from").value, t = document.getElementById("to").value;
+      const g = document.getElementById("guests").value;
+      if (f || t) msg += `\nTermín: ${fmt(f) || "?"} – ${fmt(t) || "?"}`;
+      msg += `\nPočet hostů: ${g}`;
+      if (document.getElementById("transfer").checked) msg += "\nMám zájem o transfer z letiště a zpět.";
+    }
+    return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  }
+  document.querySelectorAll("[data-wa]").forEach(a => {
+    a.target = "_blank"; a.rel = "noopener";
+    a.href = waLink(false);
+    if (a.hasAttribute("data-form")) a.addEventListener("click", () => { a.href = waLink(true); });
+  });
+  const today = new Date().toISOString().split("T")[0];
+  ["from", "to"].forEach(id => document.getElementById(id).min = today);
+  document.getElementById("from").addEventListener("change", e => {
+    const to = document.getElementById("to"); to.min = e.target.value;
+    if (to.value && to.value < e.target.value) to.value = "";
+  });
+
+  // ---------- palm fronds (decorative background) ----------
+  function frond(seed) {
+    // quadratic bezier rib from bottom-left to top-right
+    const P0 = [40, 370], P1 = [120 + seed * 30, 90], P2 = [370, 40];
+    const pt = t => [0, 1].map(i => (1 - t) ** 2 * P0[i] + 2 * (1 - t) * t * P1[i] + t * t * P2[i]);
+    const tan = t => [0, 1].map(i => 2 * (1 - t) * (P1[i] - P0[i]) + 2 * t * (P2[i] - P1[i]));
+    let d = `M${P0} Q${P1} ${P2}`, leaves = "";
+    const n = 26;
+    for (let k = 2; k < n; k++) {
+      const t = k / n, [x, y] = pt(t), [tx, ty] = tan(t);
+      const len = Math.hypot(tx, ty), ux = tx / len, uy = ty / len;
+      const L = 150 * Math.sin(Math.PI * Math.min(1, t * 1.15)) + 20;
+      for (const side of [1, -1]) {
+        // leaflet direction: swept toward the tip
+        const nx = -uy * side, ny = ux * side;
+        const dx = nx * 0.8 + ux * 0.6, dy = ny * 0.8 + uy * 0.6;
+        const ex = x + dx * L, ey = y + dy * L + L * 0.25; // droop
+        const cx = x + dx * L * 0.5 - ny * 0 , cy = y + dy * L * 0.5 - L * 0.12;
+        const w = 5 + L * 0.03;
+        leaves += `<path d="M${x},${y} Q${cx - nx * w},${cy - ny * w} ${ex},${ey} Q${cx + nx * w},${cy + ny * w} ${x},${y}Z"/>`;
+      }
+    }
+    return `<svg viewBox="-60 -60 520 520" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><g fill="currentColor">${leaves}</g></svg>`;
+  }
+  document.querySelectorAll("[data-frond]").forEach((el, i) => el.innerHTML = frond(i % 3));
+
+  // ---------- nav + reveal ----------
+  const nav = document.getElementById("nav");
+  const onScroll = () => nav.classList.toggle("scrolled", scrollY > 40);
+  addEventListener("scroll", onScroll); onScroll();
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  // ---------- lightbox ----------
+  const lb = document.getElementById("lightbox"), lbImg = lb.querySelector("img");
+  let imgs = [], cur = 0;
+  const show = i => { cur = (i + imgs.length) % imgs.length; lbImg.src = imgs[cur].src; lbImg.alt = imgs[cur].alt; };
+  document.querySelectorAll("[data-lb]").forEach(group => {
+    const list = [...group.querySelectorAll("img")];
+    list.forEach((im, i) => im.closest("figure").addEventListener("click", () => { imgs = list; show(i); lb.classList.add("open"); }));
+  });
+  lb.querySelector(".lb-prev").addEventListener("click", e => { e.stopPropagation(); show(cur - 1); });
+  lb.querySelector(".lb-next").addEventListener("click", e => { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener("click", e => { if (e.target !== lbImg) lb.classList.remove("open"); });
+  addEventListener("keydown", e => {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") lb.classList.remove("open");
+    if (e.key === "ArrowLeft") show(cur - 1);
+    if (e.key === "ArrowRight") show(cur + 1);
+  });
+</script>
+</body>
+</html>
